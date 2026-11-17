@@ -8,56 +8,27 @@ Options +FollowSymLinks
 Options -MultiViews
 RewriteEngine on
 
-# Directive to ensure *.rdf files served as appropriate content type
-AddType application/rdf+xml .owl
-
-# HTML ontology docs
+# 1. Decide once whether the client wants HTML.
+#    HTML is chosen if the client does not rank RDF/XML before HTML
+#    and either asks for (X)HTML or is a browser. All other clients
+#    (RDF tools, curl, */*) get the OWL file.
 RewriteCond %{HTTP_ACCEPT} !application/rdf\+xml.*(text/html|application/xhtml\+xml)
 RewriteCond %{HTTP_ACCEPT} text/html [OR]
 RewriteCond %{HTTP_ACCEPT} application/xhtml\+xml [OR]
-RewriteCond %{HTTP_USER_AGENT} ^Mozilla/.*
-RewriteRule ^(EMG_[0-9]+)$ https://owl.emglossary.helmholtz-metadaten.de/index.html#$1  [R=303,NE,L]
+RewriteCond %{HTTP_USER_AGENT} ^Mozilla/
+RewriteRule ^ - [E=WANTS_HTML:1]
 
-# Rewrite rule for /emg to serve HTML content
-RewriteCond %{HTTP_ACCEPT} !application/rdf\+xml.*(text/html|application/xhtml\+xml)
-RewriteCond %{HTTP_ACCEPT} text/html [OR]
-RewriteCond %{HTTP_ACCEPT} application/xhtml\+xml [OR]
-RewriteCond %{HTTP_USER_AGENT} ^Mozilla/.*
-RewriteRule ^$ https://owl.emglossary.helmholtz-metadaten.de  [R=303,NE,L]
+# 2. Current release: /emg, /emg/v3.0.0 and their terms
+#    HTML documentation
+RewriteCond %{ENV:WANTS_HTML} =1
+RewriteRule ^(v3\.0\.0/?)?$ https://owl.emglossary.helmholtz-metadaten.de/ [R=303,L]
+RewriteCond %{ENV:WANTS_HTML} =1
+RewriteRule ^(v3\.0\.0/)?(EMG_[0-9]+)$ https://owl.emglossary.helmholtz-metadaten.de/index.html#$2 [R=303,NE,L]
 
-# Rewrite rule for /emg to serve RDF/XML content
-RewriteCond %{HTTP_ACCEPT} \*/\* [OR]
-RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
-RewriteRule ^$ https://codebase.helmholtz.cloud/em_glossary/em_glossary_owl/-/raw/main/emg.owl [R=303,NE,L]
+#    OWL file (everything else)
+RewriteRule ^(v3\.0\.0/?)?$ https://codebase.helmholtz.cloud/em_glossary/em_glossary_owl/-/raw/main/emg.owl [R=303,L]
+RewriteRule ^(v3\.0\.0/)?EMG_[0-9]+$ https://codebase.helmholtz.cloud/em_glossary/em_glossary_owl/-/raw/main/emg.owl [R=303,L]
 
-# Rewrite rules for emg  v3.0 vocabulary docs
-RewriteCond %{HTTP_ACCEPT} !application/rdf\+xml.*(text/html|application/xhtml\+xml|text/\*|\*/\*)
-RewriteCond %{HTTP_ACCEPT} text/html [OR]
-RewriteCond %{HTTP_ACCEPT} application/xhtml\+xml [OR]
-RewriteCond %{HTTP_ACCEPT} text/\* [OR]
-RewriteCond %{HTTP_ACCEPT} \*/\* [OR]
-RewriteCond %{HTTP_USER_AGENT} ^Mozilla/.*
-
-RewriteRule ^v3.0.0$  https://owl.emglossary.helmholtz-metadaten.de/  [R=303,L]
-RewriteRule ^v3.0.0/$  https://owl.emglossary.helmholtz-metadaten.de/  [R=303,L]
-RewriteRule ^v3.0.0/(EMG_[0-9]+)$ https://owl.emglossary.helmholtz-metadaten.de/index.html#$1  [R=303,NE,L]
-
-# emg v2.0.0 owl
-RewriteCond %{HTTP_ACCEPT} ^.*application/rdf\+xml.*
-RewriteRule ^v3.0.0$ https://codebase.helmholtz.cloud/em_glossary/em_glossary_owl/-/raw/main/emg.owl [R=303,L]
-RewriteRule ^v3.0.0/$ https://codebase.helmholtz.cloud/em_glossary/em_glossary_owl/-/raw/main/emg.owl [R=303,L]
-RewriteRule ^v3.0.0/(EMG_[0-9]+)$ https://codebase.helmholtz.cloud/em_glossary/em_glossary_owl/-/raw/main/emg.owl  [R=303,NE,L]
-
-# emg previous versions owl
-## v2.0.0
-RewriteCond %{HTTP_ACCEPT} ^.*application/rdf\+xml.*
-RewriteRule ^v2.0.0$ https://codebase.helmholtz.cloud/em_glossary/em_glossary_owl/-/raw/main/previous-versions/v2.0.0/emg.owl [R=303,L]
-RewriteRule ^v2.0.0/$ https://codebase.helmholtz.cloud/em_glossary/em_glossary_owl/-/raw/main/previous-versions/v2.0.0/emg.owl [R=303,L]
-RewriteRule ^v2.0.0/(EMG_[0-9]+)$ https://codebase.helmholtz.cloud/em_glossary/em_glossary_owl/-/raw/main/previous-versions/v2.0.0/emg.owl  [R=303,NE,L]
-
-## v1.0.0
-RewriteCond %{HTTP_ACCEPT} ^.*application/rdf\+xml.*
-RewriteRule ^v1.0.0$ https://codebase.helmholtz.cloud/em_glossary/em_glossary_owl/-/raw/main/previous-versions/v1.0.0/emg.owl [R=303,L]
-RewriteRule ^v1.0.0/$ https://codebase.helmholtz.cloud/em_glossary/em_glossary_owl/-/raw/main/previous-versions/v1.0.0/emg.owl [R=303,L]
-RewriteRule ^v1.0.0/(EMG_[0-9]+)$ https://codebase.helmholtz.cloud/em_glossary/em_glossary_owl/-/raw/main/previous-versions/v1.0.0/emg.owl  [R=303,NE,L]
-
+# 3. Previous releases: only the OWL file exists, served to all clients
+RewriteRule ^v2\.0\.0(/(EMG_[0-9]+)?)?$ https://codebase.helmholtz.cloud/em_glossary/em_glossary_owl/-/raw/main/previous-versions/v2.0.0/emg.owl [R=303,L]
+RewriteRule ^v1\.0\.0(/(EMG_[0-9]+)?)?$ https://codebase.helmholtz.cloud/em_glossary/em_glossary_owl/-/raw/main/previous-versions/v1.0.0/emg.owl [R=303,L]
