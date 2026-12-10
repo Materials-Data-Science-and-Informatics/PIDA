@@ -198,6 +198,35 @@ RewriteRule ^complete$ https://raw.githubusercontent.com/Materials-Data-Science-
 RewriteRule ^complete$ https://raw.githubusercontent.com/Materials-Data-Science-and-Informatics/MDMC-NEP-top-level-ontology/master/PRIMA/complete/ver_3_0/prima-complete.owl [R=303,L]
 
 # =========================================================
+# PRIMA-Workflow module (v3)
+# =========================================================
+
+# HTML
+RewriteCond %{HTTP_ACCEPT} !application/rdf\+xml.*(text/html|application/xhtml\+xml)
+RewriteCond %{HTTP_ACCEPT} text/html [OR]
+RewriteCond %{HTTP_ACCEPT} application/xhtml\+xml [OR]
+RewriteCond %{HTTP_USER_AGENT} ^Mozilla/.*
+RewriteRule ^workflow$ https://materials-data-science-and-informatics.github.io/MDMC-NEP-top-level-ontology/PRIMA/workflow/ver_3_0/index.html [R=303,L]
+
+# RDF/XML
+RewriteCond %{HTTP_ACCEPT} ^.*application/rdf\+xml.*  [OR]
+RewriteCond %{HTTP_ACCEPT} ^.*application/xml.* [OR]
+RewriteCond %{HTTP_ACCEPT} ^.*text/xml.*
+RewriteRule ^workflow$ https://raw.githubusercontent.com/Materials-Data-Science-and-Informatics/MDMC-NEP-top-level-ontology/master/PRIMA/workflow/ver_3_0/prima-workflow.owl [R=303,L]
+
+# TTL
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} text/\* [OR]
+RewriteCond %{HTTP_ACCEPT} \*/turtle
+RewriteRule ^workflow$ https://raw.githubusercontent.com/Materials-Data-Science-and-Informatics/MDMC-NEP-top-level-ontology/master/PRIMA/workflow/ver_3_0/prima-workflow.ttl [R=303,L]
+
+# JSON-LD
+RewriteCond %{HTTP_ACCEPT} ^.*application/ld\+json.*
+RewriteRule ^workflow$ https://raw.githubusercontent.com/Materials-Data-Science-and-Informatics/MDMC-NEP-top-level-ontology/master/PRIMA/workflow/ver_3_0/prima-workflow.jsonld [R=303,L]
+
+# Default response (RDF/XML)
+RewriteRule ^workflow$ https://raw.githubusercontent.com/Materials-Data-Science-and-Informatics/MDMC-NEP-top-level-ontology/master/PRIMA/workflow/ver_3_0/prima-workflow.owl [R=303,L]
+# =========================================================
 # PRIMA Use Cases
 # =========================================================
 
