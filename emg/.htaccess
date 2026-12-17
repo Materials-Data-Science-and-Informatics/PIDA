@@ -18,17 +18,18 @@ RewriteCond %{HTTP_ACCEPT} application/xhtml\+xml [OR]
 RewriteCond %{HTTP_USER_AGENT} ^Mozilla/
 RewriteRule ^ - [E=WANTS_HTML:1]
 
-# 2. Current release: /emg, /emg/v3.0.0 and their terms
+# 2. Current release: /emg, /emg/v3.1.0 and their terms
 #    HTML documentation
 RewriteCond %{ENV:WANTS_HTML} =1
-RewriteRule ^(v3\.0\.0/?)?$ https://owl.emglossary.helmholtz-metadaten.de/ [R=303,L]
+RewriteRule ^(v3\.1\.0/?)?$ https://owl.emglossary.helmholtz-metadaten.de/ [R=303,L]
 RewriteCond %{ENV:WANTS_HTML} =1
-RewriteRule ^(v3\.0\.0/)?(EMG_[0-9]+)$ https://owl.emglossary.helmholtz-metadaten.de/index.html#$2 [R=303,NE,L]
+RewriteRule ^(v3\.1\.0/)?(EMG_[0-9]+)$ https://owl.emglossary.helmholtz-metadaten.de/index.html#$2 [R=303,NE,L]
 
 #    OWL file (everything else)
-RewriteRule ^(v3\.0\.0/?)?$ https://codebase.helmholtz.cloud/em_glossary/em_glossary_owl/-/raw/main/emg.owl [R=303,L]
-RewriteRule ^(v3\.0\.0/)?EMG_[0-9]+$ https://codebase.helmholtz.cloud/em_glossary/em_glossary_owl/-/raw/main/emg.owl [R=303,L]
+RewriteRule ^(v3\.1\.0/?)?$ https://codebase.helmholtz.cloud/em_glossary/em_glossary_owl/-/raw/main/emg.owl [R=303,L]
+RewriteRule ^(v3\.1\.0/)?EMG_[0-9]+$ https://codebase.helmholtz.cloud/em_glossary/em_glossary_owl/-/raw/main/emg.owl [R=303,L]
 
 # 3. Previous releases: only the OWL file exists, served to all clients
+RewriteRule ^v3\.0\.0(/(EMG_[0-9]+)?)?$ https://codebase.helmholtz.cloud/em_glossary/em_glossary_owl/-/raw/main/previous-versions/v3.0.0/emg.owl [R=303,L]
 RewriteRule ^v2\.0\.0(/(EMG_[0-9]+)?)?$ https://codebase.helmholtz.cloud/em_glossary/em_glossary_owl/-/raw/main/previous-versions/v2.0.0/emg.owl [R=303,L]
 RewriteRule ^v1\.0\.0(/(EMG_[0-9]+)?)?$ https://codebase.helmholtz.cloud/em_glossary/em_glossary_owl/-/raw/main/previous-versions/v1.0.0/emg.owl [R=303,L]
