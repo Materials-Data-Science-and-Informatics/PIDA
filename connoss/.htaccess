@@ -1,7 +1,7 @@
 # Contact person name: Leyla Jael Castro
 # Contact person email:  ljgarcia@zbmed.de 
-# Artifacts: connoss
-# Artifacts Names: ConnOSS metadata schema
+# Artifact: connoss
+# Artifact name: ConnOSS metadata schema
 # Resource location: https://connoss-project.github.io/vocab/connoss_Software.ttl
 
 Options +FollowSymLinks

@@ -1,7 +1,7 @@
 # Contact person name: Ahmad Z. Ihsan
 # Contact person email:  a.ihsan@fz-juelich.de 
-# Artifacts: core, dal, dataset, experiment, computational, complete
-# Artifacts Names: PRIMA-Core module, PRIMA-Data Analysis Lifecycle module, PRIMA-Dataset module, PRIMA-Experiment module, PRIMA-Computational module, PRIMA-Complete module
+# Artifact: core, dal, dataset, experiment, computational, complete
+# Artifact name: PRIMA-Core module, PRIMA-Data Analysis Lifecycle module, PRIMA-Dataset module, PRIMA-Experiment module, PRIMA-Computational module, PRIMA-Complete module
 # Resource location: https://github.com/Materials-Data-Science-and-Informatics/MDMC-NEP-top-level-ontology
 
 Options +FollowSymLinks

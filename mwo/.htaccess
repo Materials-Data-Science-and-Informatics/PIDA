@@ -1,7 +1,7 @@
 # Contact person name: Said Fathalla
 # Contact person email: s.fathalla@fz-juelich.de 
-# Artifacts : mwo
-# Artifacts Names: The NFDI MatWerk ontology
+# Artifact: mwo
+# Artifact name: The NFDI MatWerk ontology
 # Resource location: https://ise-fizkarlsruhe.github.io/mwo/ontology.owl 
 
 Options +FollowSymLinks

@@ -1,7 +1,7 @@
 # Contact person name: Ahmad Zainul Ihsan
 # Contact person email:  a.ihsan@fz-juelich.de
-# Artifacts: DislocKG
-# Artifacts name: Dislocation KG
+# Artifact: DislocKG
+# Artifact name: Dislocation KG
 # Resource location: https://github.com/Materials-Data-Science-and-Informatics/DisLocKG
 
 Options +FollowSymLinks

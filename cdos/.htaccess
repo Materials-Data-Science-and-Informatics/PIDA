@@ -1,7 +1,7 @@
 # Contact person name: Abril Azocar Guzman
 # Contact person email: a.azocar.guzman@fz-juelich.de
-# Artifacts: CDCO, PODO, LDO, PLDO
-# Artifacts Names: Crystallographic Defect Core Ontology, Point Defect Ontology, Line Defect Ontology, Dislocation Ontology, Plane Defect Ontology
+# Artifact: CDCO, PODO, LDO, PLDO
+# Artifact name: Crystallographic Defect Core Ontology, Point Defect Ontology, Line Defect Ontology, Dislocation Ontology, Plane Defect Ontology
 # Resource location: https://raw.githubusercontent.com/OCDO/cdco/main/cdco.owl, https://raw.githubusercontent.com/OCDO/podo/main/podo.owl, https://raw.githubusercontent.com/OCDO/ldo/main/ldo.owl, https://raw.githubusercontent.com/OCDO/pldo/main/pldo.owl
 
 Options +FollowSymLinks
