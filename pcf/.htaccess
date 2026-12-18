@@ -1,7 +1,7 @@
 # Contact person name: Tony Amende
 # Contact person email: tony.amende@gmail.com
-# Artifacts: pcf
-# Artifacts Names: Product Carbon Footprint Model
+# Artifact: pcf
+# Artifact name: Product Carbon Footprint Model
 # Resource location: https://healthtrack-x.github.io/pcf-model/ontology.owl
 
 Options +FollowSymLinks

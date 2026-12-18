@@ -1,7 +1,7 @@
 # Contact person name: Angelika Gedsun
 # Contact person email: angelika.gedsun@imtek.uni-freiburg.de
-# Artifacts: rdo
-# Artifacts Names: The Reference Dataset Ontology 
+# Artifact: rdo
+# Artifact name: The Reference Dataset Ontology 
 # Resource location: https://git.rwth-aachen.de/nfdi-matwerk/iuc02/-/raw/main/Ontology%20Development/rdo_v1.rdf
 
 Options +FollowSymLinks

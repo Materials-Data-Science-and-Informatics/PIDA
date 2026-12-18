@@ -1,7 +1,7 @@
 # Contact person name: Abril Azocar Guzman
 # Contact person email: a.azocar.guzman@fz-juelich.de
-# Artifacts: ASMO
-# Artifacts Names: Atomistic Simulation Methods Ontology
+# Artifact: ASMO
+# Artifact name: Atomistic Simulation Methods Ontology
 # Resource location: https://raw.githubusercontent.com/OCDO/asmo/main/asmo.owl
 
 Options +FollowSymLinks
